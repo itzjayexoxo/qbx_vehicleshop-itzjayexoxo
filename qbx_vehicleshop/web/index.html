@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Motors Tablet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="testDrivePill" class="test-drive-pill is-hidden" aria-live="polite">
+        <span class="pill-icon">♡</span>
+        <span>Test Drive</span>
+        <strong id="testDriveTime">00:00</strong>
+        <span class="sparkle">✦</span>
+    </div>
+
+    <main id="tablet" class="tablet is-hidden" aria-hidden="true">
+        <div class="tablet-case">
+            <span class="case-button case-button-one"></span>
+            <span class="case-button case-button-two"></span>
+            <div class="tablet-bezel">
+                <span class="camera-dot"></span>
+                <section class="tablet-screen">
+                    <header class="topbar">
+                        <div class="brand-wrap">
+                            <div class="brand-mark" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><path d="M14 32c-7-8-4-20 7-20 6 0 10 4 11 8 2-4 6-8 12-8 11 0 14 12 7 20L32 51 14 32Z"/><path class="bow" d="M24 46c-8 7-13 4-13-3 0-6 6-8 13-3m16 6c8 7 13 4 13-3 0-6-6-8-13-3M27 39h10v10H27z"/></svg>
+                            </div>
+                            <div>
+                                <h1 id="brandTitle">Pink Motors</h1>
+                                <p id="brandSubtitle">Drive in style ♡</p>
+                            </div>
+                        </div>
+                        <div class="topbar-actions">
+                            <div class="balance-card">
+                                <span class="diamond">◆</span>
+                                <div><small>Bank balance</small><strong id="bankBalance">$0</strong></div>
+                            </div>
+                            <button id="closeButton" class="icon-button close-button" aria-label="Close tablet">×</button>
+                        </div>
+                    </header>
+
+                    <div class="app-layout">
+                        <aside class="sidebar">
+                            <nav class="nav-list">
+                                <button class="nav-item is-active" data-page="browse">
+                                    <span class="nav-icon">🚗</span>
+                                    <span><strong>Browse Vehicles</strong><small>Find your perfect ride</small></span>
+                                    <i>♡</i>
+                                </button>
+                                <button class="nav-item" data-page="owned">
+                                    <span class="nav-icon">💗</span>
+                                    <span><strong>Owned Vehicles</strong><small>View your collection</small></span>
+                                    <b id="ownedCount">0</b>
+                                </button>
+                                <button class="nav-item" data-page="finance">
+                                    <span class="nav-icon">💎</span>
+                                    <span><strong>Financed Vehicles</strong><small>Manage your payments</small></span>
+                                    <b id="financeCount">0</b>
+                                </button>
+                            </nav>
+
+                            <div class="sidebar-decoration" aria-hidden="true">
+                                <svg class="big-bow" viewBox="0 0 180 120">
+                                    <path d="M78 52C53 7 10 12 16 57c4 31 34 25 62 10Z"/>
+                                    <path d="M102 52c25-45 68-40 62 5-4 31-34 25-62 10Z"/>
+                                    <rect x="70" y="43" width="40" height="38" rx="12"/>
+                                    <path d="M76 76 53 112l37-17 9-20M104 76l23 36-37-17-9-20"/>
+                                </svg>
+                                <span>✦</span><span>♡</span><span>✧</span>
+                                <p>Pretty rides,<br>perfect memories.</p>
+                            </div>
+                        </aside>
+
+                        <section class="content-area">
+                            <section id="browsePage" class="page is-active">
+                                <div class="page-heading">
+                                    <div><span class="eyebrow">VEHICLE CATALOGUE</span><h2>Choose your dream ride <em>♡</em></h2></div>
+                                    <div class="filters">
+                                        <label class="search-box"><span>⌕</span><input id="vehicleSearch" type="search" placeholder="Search vehicles..."></label>
+                                        <select id="categoryFilter" aria-label="Vehicle category"><option value="all">All categories</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="browse-grid">
+                                    <div class="catalog-panel glass-card">
+                                        <div class="section-title"><div><span class="mini-heart">♥</span><strong>Available Vehicles</strong></div><small id="vehicleResultCount">0 vehicles</small></div>
+                                        <div id="vehicleList" class="vehicle-list"></div>
+                                    </div>
+
+                                    <article class="vehicle-detail glass-card">
+                                        <div class="detail-header">
+                                            <div><span id="vehicleCategory" class="category-pill">Category</span><h3 id="vehicleName">Select a vehicle</h3><p id="vehicleBrand">Your perfect car is waiting</p></div>
+                                            <button class="favourite-button" aria-label="Favourite">♡</button>
+                                        </div>
+
+                                        <div class="vehicle-stage">
+                                            <span class="stage-sparkle s1">✦</span><span class="stage-sparkle s2">✧</span><span class="stage-sparkle s3">♡</span>
+                                            <div class="vehicle-art" aria-hidden="true">
+                                                <svg viewBox="0 0 760 320">
+                                                    <defs>
+                                                        <linearGradient id="carPaint" x1="0" x2="1"><stop offset="0" stop-color="#ff8fbd"/><stop offset=".52" stop-color="#ffd4e6"/><stop offset="1" stop-color="#cf8df5"/></linearGradient>
+                                                        <linearGradient id="windowPaint" x1="0" x2="1"><stop stop-color="#39223f"/><stop offset="1" stop-color="#76537d"/></linearGradient>
+                                                    </defs>
+                                                    <ellipse cx="380" cy="265" rx="310" ry="32" class="car-shadow"/>
+                                                    <path d="M120 210c20-48 75-73 145-79l77-67c18-15 38-22 63-22h88c40 0 68 14 94 47l47 60c47 8 78 28 90 61l-8 35H104l-14-22c5-8 15-12 30-13Z" fill="url(#carPaint)" class="car-body"/>
+                                                    <path d="m306 130 58-57c12-11 25-16 43-16h72c24 0 43 8 61 27l42 49Z" fill="url(#windowPaint)"/>
+                                                    <path d="M404 61v70M547 134l-30-72" class="window-line"/>
+                                                    <path d="M125 207h62M629 198h78" class="light-line"/>
+                                                    <path d="M196 154c48-12 89-18 123-19M578 148c25 2 47 8 65 18" class="body-line"/>
+                                                    <circle cx="231" cy="231" r="57" class="wheel"/><circle cx="231" cy="231" r="30" class="rim"/><circle cx="604" cy="231" r="57" class="wheel"/><circle cx="604" cy="231" r="30" class="rim"/>
+                                                    <circle cx="231" cy="231" r="9" class="hub"/><circle cx="604" cy="231" r="9" class="hub"/>
+                                                </svg>
+                                            </div>
+                                            <div class="platform"></div>
+                                            <div class="stage-caption"><span id="vehicleModel">MODEL</span><small>Showroom preview</small></div>
+                                        </div>
+
+                                        <div class="price-row">
+                                            <div><small>Vehicle price</small><strong id="vehiclePrice">$0</strong></div>
+                                            <div class="payment-preview"><small>Minimum deposit</small><strong id="minimumDeposit">$0</strong></div>
+                                        </div>
+
+                                        <div id="actionGrid" class="action-grid"></div>
+                                    </article>
+                                </div>
+                            </section>
+
+                            <section id="ownedPage" class="page">
+                                <div class="page-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Owned vehicles <em>♡</em></h2><p>All of the vehicles registered to your character.</p></div></div>
+                                <div id="ownedVehicleGrid" class="collection-grid"></div>
+                                <div id="ownedEmpty" class="empty-state is-hidden"><span>♡</span><h3>No owned vehicles found</h3><p>Your future dream cars will appear here.</p></div>
+                            </section>
+
+                            <section id="financePage" class="page">
+                                <div class="page-heading"><div><span class="eyebrow">PAYMENT CENTRE</span><h2>Financed vehicles <em>✦</em></h2><p>View balances, recurring payments, and remaining instalments.</p></div></div>
+                                <div class="finance-layout">
+                                    <div class="finance-list-card glass-card"><div class="section-title"><div><span class="mini-heart">◆</span><strong>Your finance agreements</strong></div></div><div id="financeVehicleList" class="finance-list"></div></div>
+                                    <div id="financeDetail" class="finance-detail glass-card"></div>
+                                </div>
+                            </section>
+                        </section>
+                    </div>
+
+                    <div id="modalLayer" class="modal-layer is-hidden">
+                        <div class="modal-card">
+                            <button id="modalClose" class="modal-close" aria-label="Close dialog">×</button>
+                            <div id="modalIcon" class="modal-icon">♡</div>
+                            <span id="modalEyebrow" class="eyebrow">PINK MOTORS</span>
+                            <h3 id="modalTitle">Confirm action</h3>
+                            <p id="modalDescription"></p>
+                            <form id="modalForm" class="modal-form"></form>
+                            <div class="modal-actions"><button id="modalCancel" type="button" class="secondary-button">Not now</button><button id="modalConfirm" type="button" class="primary-button">Confirm</button></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
